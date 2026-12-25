@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Back Physio">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#0b6b70">
 <title>Disc surgery physio</title>
 <meta name="claude:search" content="A phone-friendly home exercise app for recovery after lumbar disc surgery. A person checks in on pain and warning signs, follows animated exercises with set counters and hold timers, logs walking, and sees progress to copy for a physiotherapist. Teal exercise-mat look with a moving figure. Also: back rehab tracker, physio plan.">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
@@ -8,7 +15,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c1b1d);--ink:light-dark(#10282b,#e9f4f3);--soft:light-dark(#47605f,#a9c2c0);--line:light-dark(#cfdedd,#2a4245);--panel:light-dark(#e4f3f1,#14292c);--mat:light-dark(#0b6b70,#084a4e);--act:light-dark(#0b6b70,#5fd0cb);--on:light-dark(#fff,#06201f);--hot:light-dark(#b3261e,#ff9d8f);--hotbg:light-dark(#fde7e3,#43201c);--sun:#ffd24a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
 h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,8vw,44px);line-height:1.05;font-weight:800}h2{font-size:23px;line-height:1.15;font-weight:800}h3{font-size:17px;line-height:1.25;font-weight:800}
 .in{max-width:760px;margin:auto;padding-inline:18px}.st{display:grid;gap:14px;padding-block:24px}.soft{color:var(--soft)}.sm{font-size:14px}
 button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:8px 16px;font-weight:600}
@@ -148,9 +155,11 @@ ${[['back','Back pain now'],['leg','Leg pain now']].map(([k,l])=>`<div><label fo
 <label class="c"><input type="checkbox" id="f-i" ${form.i?'checked':''}><span>Fever, or a wound that is red, hot, swollen or leaking</span></label>
 <button class="go" data-a="check">None missed, save check-in</button></section>`;
 const msg={er:['Stop. Get emergency care now','Call 911 or go to the nearest emergency department. These can be signs of pressed spinal nerves or a blood clot, and hours matter. Say you have had recent disc surgery.'],call:['No exercises today','Call your surgeon’s office today. If you can’t reach them, or weakness is severe, spreading or in both legs, go to emergency.'],rest:['Rest from exercises today','Pain of 7 or more is too high to train through. Change position often, take short easy walks if you can, and call your physio or surgeon today.'],easy:['Easy day','Pain is above 4, or your leg pain has jumped. Today is only the gentle moves and a short walk. If tomorrow is the same, call your physio before doing more.'],go:['Good to go','Keep pain at 4 out of 10 or less. Back ache should settle within 15 minutes of finishing.']};
+const HK='discphysio-hint',seenHint=()=>{try{return localStorage.getItem(HK)}catch{return 1}};
+const hint=()=>navigator.standalone===false&&!seenHint()?`<section class="box"><h2>Put this on your Home Screen first</h2><p>In Safari, tap Share (it may be behind the ••• button), then Add to Home Screen. Keep Open as Web App on, then tap Add. Open it from the new icon before you enter anything, because entries made here don’t carry over.</p><button data-a="nohint">Keep using the browser</button></section>`:'';
 const vToday=()=>{const v=verdict(),r=days[day]||{done:{}},stop=['er','call','rest'].includes(v),l=list();
 return`${day!=now()?`<div class="box row sp"><b>Showing ${nice(day)}</b><button data-a="back">Back to today</button></div>`:''}
-${st.sure?'':`<section class="box"><h2>When was the surgery?</h2><p class="sm">This is a placeholder. Put in the exact date so the timing is right.</p><input type="date" id="surg0" value="${st.surg}" max="${now()}" aria-label="Surgery date"><button class="go" data-a="sure">Save date</button></section>`}
+${hint()}${st.sure?'':`<section class="box"><h2>When was the surgery?</h2><p class="sm">This is a placeholder. Put in the exact date so the timing is right.</p><input type="date" id="surg0" value="${st.surg}" max="${now()}" aria-label="Surgery date"><button class="go" data-a="sure">Save date</button></section>`}
 ${st.ok?'':`<section class="box"><h3>Show this plan to your physio first</h3><p class="sm">It is a general programme, not a prescription. Your physio can switch exercises off and change every number in Plan.</p><button data-a="tab" data-k="plan">Open plan</button></section>`}
 ${v=='none'?checkin():`<section class="box ${stop?'red':''}" role="status"><h2>${msg[v][0]}</h2><p>${msg[v][1]}</p><div class="row sp"><span class="sm">Back ${r.chk.back}, leg ${r.chk.leg}</span><button data-a="redo">Change check-in</button></div></section>`}
 ${stop?'':`<section class="st" style="padding:0"><div class="row sp"><h2>${v=='easy'?'Gentle session':'Stage '+st.stage+' session'}</h2><span class="soft">${l.length} exercises</span></div>
@@ -177,7 +186,7 @@ const vSafe=()=>`<section class="box red"><h2>Call 911 or go to emergency</h2><u
 <h2>Where this comes from</h2><ul class="sm"><li><a href="https://wexnermedical.osu.edu/-/media/files/wexnermedical/patient-care/healthcare-services/neurological-institute/ohio-state-spine-care/lumbar-laminectomy-april-2022-brandedpdf.pdf">Ohio State, lumbar laminectomy rehab guideline</a>: stages, most doses, lifting and sitting limits</li><li><a href="https://nhsggc.scot/wp-content/uploads/2025/02/Post-Spinal-Surgery-Physiotherapy-A4-Print-Version.pdf">NHS Greater Glasgow and Clyde, post-op discectomy booklet</a>: exercises, 15-minute rule</li><li><a href="https://www.orthoindy.com/wp-content/uploads/Lumbar-Discectomy-Physical-Therapy-Prescription-1.pdf">OrthoIndy, lumbar discectomy therapy protocol</a>: strength and balance work, when to stop</li><li><a href="https://guysandstthomas.nhs.uk/health-information/recovering-lumbar-spine-decompression-or-discectomy/advice-help-your-recovery">Guy’s and St Thomas’, recovery advice</a>: 4 out of 10 pain limit</li><li><a href="https://www.cuh.nhs.uk/patient-information/exercise-programme-following-surgery-of-the-lumbar-spine/">Cambridge University Hospitals, exercise programme</a>: bridge technique</li><li><a href="https://www.kch.nhs.uk/wp-content/uploads/2024/09/4139-Cauda-equina-syndrome-patient-Info-2024-v6_FINAL.pdf">King’s College Hospital, cauda equina leaflet</a>: emergency signs</li><li><a href="https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/">NHS, deep vein thrombosis</a>: blood clot signs</li><li><a href="https://www.cochrane.org/evidence/CD003007">Cochrane review, rehab after disc surgery</a>: evidence for exercise from 4 to 6 weeks</li></ul>
 <p class="sm soft">The starting walk goal, the balance time, the split into three stages, the rest day at 7 out of 10 and the easy day when leg pain jumps by 2 are cautious choices made for this app, not published rules.</p>
 <h2>Your data</h2><p class="sm" id="syn">${syn()}</p><div id="er"><button data-a="erase">Erase all my entries</button></div>`;
-const syn=()=>db?'Saved privately to your account, and in this browser.':'Saved only in this browser. Clearing browser data removes it, so copy a summary for your physio now and then.';
+const syn=()=>db?'Saved privately to your account, and in this browser.':'Saved only in this browser. Clearing browser data removes it, so copy a summary for your physio now and then. Deleting the app from your Home Screen can remove it too.';
 
 const hero=()=>{const n=since(now()),w=Math.floor(n/7),v=verdict();$('ht').textContent=n>=0?`${w} weeks since surgery`:'Your recovery plan';$('hs').textContent=`Stage ${st.stage}, ${S[st.stage][0].toLowerCase()}. ${['er','call','rest'].includes(v)?'No exercises today.':pct()+'% of '+(day==now()?'today':'this day')+' done.'}`;$('hb').style.width=(['er','call','rest'].includes(v)?0:pct())+'%';$('hero').hidden=tab!='today'};
 const draw=()=>{hero();$('nv').innerHTML=[['today','Today'],['plan','Plan'],['prog','Progress'],['safe','Safety']].map(([k,l])=>`<button data-a="tab" data-k="${k}" ${k==tab?'aria-current="page"':''}>${l}</button>`).join('');$('v').innerHTML=`<div class="st">${{today:vToday,plan:vPlan,prog:vProg,safe:vSafe}[tab]()}</div>`;chart()};
@@ -197,6 +206,7 @@ const addSet=()=>{const r=rec(),e=cfg(cur),n=(r.done[cur]||0)+1;r.done[cur]=n;sa
 const summary=()=>{const p=past().slice(-14);return`Physio summary, ${nice(now())}\nSurgery ${st.surg}${st.sure?'':' (approximate)'}, ${Math.floor(since(now())/7)} weeks ago. Stage ${st.stage}: ${S[st.stage][0]}.\n\n`+p.map(k=>{const r=days[k];return`${nice(k)}: ${r.chk?`back ${r.chk.back}/10, leg ${r.chk.leg}/10`:'no check-in'}${r.chk?.flag?', WARNING SIGN REPORTED':''}; walk ${r.walk||0} min; ${Object.entries(r.done||{}).filter(x=>x[1]&&E[x[0]]).map(([i,n])=>E[i][0]+' x'+n).join(', ')||'no exercises'}${r.after=='no'?'; ache lasted over 15 min':''}${r.note?'; note: '+r.note:''}`}).join('\n')};
 
 const A={
+nohint(){try{localStorage.setItem(HK,1)}catch{}draw()},
 tab(k){tab=k;day=now();draw();scrollTo(0,0)},back(){day=now();draw()},day(k){day=k;tab='today';draw();scrollTo(0,0)},
 sure(){const x=$('surg0').value;if(!x)return;st.surg=x;st.sure=1;saveS();draw()},
 check(){const er=$('f-er').checked||$('f-cl').checked,cl=$('f-w').checked||$('f-i').checked;rec().chk={back:+$('r-back').value,leg:+$('r-leg').value,flag:er?'er':cl?'call':''};saveD();draw();scrollTo(0,0)},
@@ -229,4 +239,5 @@ for(const s of q.docs){const x=JSON.parse(JSON.stringify(s.data())),id=s.id;seen
 ls();if(st.t>(seen.settings||0))push('settings',st);for(const k in days)if((days[k].t||0)>(seen['d-'+k]||0))push('d-'+k,days[k]);
 if(!$('d').open&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName))draw()}catch{}})();
 }
+if('serviceWorker'in navigator&&location.protocol=='https:'||location.hostname=='localhost')navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
