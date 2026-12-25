@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Disc surgery physio</title>
+<meta name="claude:search" content="A phone-friendly home exercise app for recovery after lumbar disc surgery. A person checks in on pain and warning signs, follows animated exercises with set counters and hold timers, logs walking, and sees progress to copy for a physiotherapist. Teal exercise-mat look with a moving figure. Also: back rehab tracker, physio plan.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1b1d);--ink:light-dark(#10282b,#e9f4f3);--soft:light-dark(#47605f,#a9c2c0);--line:light-dark(#cfdedd,#2a4245);--panel:light-dark(#e4f3f1,#14292c);--mat:light-dark(#0b6b70,#084a4e);--act:light-dark(#0b6b70,#5fd0cb);--on:light-dark(#fff,#06201f);--hot:light-dark(#b3261e,#ff9d8f);--hotbg:light-dark(#fde7e3,#43201c);--sun:#ffd24a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,8vw,44px);line-height:1.05;font-weight:800}h2{font-size:23px;line-height:1.15;font-weight:800}h3{font-size:17px;line-height:1.25;font-weight:800}
+.in{max-width:760px;margin:auto;padding-inline:18px}.st{display:grid;gap:14px;padding-block:24px}.soft{color:var(--soft)}.sm{font-size:14px}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:8px 16px;font-weight:600}
+button.go{background:var(--act);color:var(--on);border-color:var(--act);font-weight:800}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}a{color:var(--act)}
+input[type=date],input[type=number],textarea{border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 12px;min-height:46px;width:100%;font-size:16px}
+input[type=range]{width:100%;height:44px;accent-color:var(--act)}input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--act)}
+label.c{display:flex;gap:12px;align-items:flex-start;padding:10px 0}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
+.box{background:var(--panel);border-radius:16px;padding:16px;display:grid;gap:10px}.red{background:var(--hotbg)}.red h2,.red h3{color:var(--hot)}
+ul{margin:0;padding-left:20px}li{margin:5px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:var(--mat);color:#fff}.hero .in{padding-block:22px 0}.hero p{margin-top:8px;max-width:46ch}
+.hero svg{display:block;width:100%;max-height:270px;margin-top:4px}
+.track{height:10px;border-radius:9px;background:#ffffff33;margin-top:14px;overflow:hidden}.track i{display:block;height:100%;background:var(--sun);border-radius:9px}
+</style>
+<header class="hero" id="hero"><div class="in"><h1 id="ht">Your back, one session at a time</h1><p id="hs">Loading your plan</p><div class="track"><i id="hb" style="width:0"></i></div><svg id="hf" viewBox="0 70 240 112" aria-hidden="true"></svg></div></header>
+
+<style>
+.ex{display:grid;grid-template-columns:92px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;padding:8px;font-weight:400}
+.ex svg{width:92px;height:70px;background:var(--mat);border-radius:10px}.ex.ok{background:var(--panel)}.ex b{display:block;line-height:1.25}
+.n{font-size:20px;font-weight:800;padding-right:6px}.big{font-size:34px;font-weight:800;line-height:1}
+.step{display:inline-flex;align-items:center;gap:6px}.step button{width:44px;padding:0;font-size:20px}.step output{min-width:44px;text-align:center;font-weight:800}
+.stage{border:1.5px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:10px}.stage.on{border-color:var(--act);border-width:3px}
+.er{border-top:1px solid var(--line);padding-block:12px;display:grid;gap:8px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#ch{width:100%;height:210px;display:block}.hist button{width:100%;text-align:left;font-weight:400;margin-bottom:8px}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0);z-index:5}
+nav div{max-width:760px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr)}nav button{border:0;border-radius:0;min-height:60px;padding:4px;border-top:4px solid transparent}nav [aria-current=page]{border-top-color:var(--act);color:var(--act);font-weight:800}
+dialog{border:0;padding:0;width:min(560px,100%);max-width:100%;max-height:100%;margin:auto;background:var(--bg);color:var(--ink);border-radius:18px}dialog::backdrop{background:#001a1ccc}
+dialog>svg{display:block;width:100%;max-height:36vh;background:var(--mat)}dialog .st{padding:18px}#tm{min-height:52px;font-size:28px;font-weight:800;text-align:center}
+</style>
+<main class="in" id="v"></main>
+<nav aria-label="Sections"><div id="nv"></div></nav>
+<dialog id="d" aria-labelledby="dt"></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),D=s=>{const[a,b,c]=s.split('-');return new Date(a,b-1,c)};
+const nice=s=>D(s).toLocaleDateString('en-CA',{weekday:'short',month:'short',day:'numeric'}),now=()=>iso(new Date());
+
+/* ---- figure: pose = p hip, T trunk angle, c spine curve, H head angle, h/h2 hands, a/a2 ankles, f foot angle ---- */
+const sup={p:[125,160],T:180,h:[121,164],h2:[121,164],a:[168,166],a2:[168,166]},quad={p:[95,128],T:9,h:[144,166],h2:[144,166],a:[60,166],a2:[60,166],f:180},stand={p:[134,91],T:88,h:[138,88],h2:[134,88],a:[134,166],a2:[130,166]};
+const F={
+brace:[sup,sup,'belly'],tilt:[{...sup,c:-7},sup,'belly'],
+slide:[sup,{...sup,a:[200,166]}],march:[sup,{...sup,a:[163,122]}],
+bridge:[sup,{...sup,p:[119,137],T:208,H:-28},'hip'],
+sidelift:[{...sup,h:[104,160],h2:[58,160],e:-1,a:[200,158],a2:[200,165]},{...sup,h:[104,160],h2:[58,160],e:-1,a:[190,122],a2:[200,165]},'hip'],
+cat:[{...quad,c:13,H:-45},{...quad,c:-7,H:20}],
+sit:[{p:[98,128],T:78,h:[140,112],h2:[140,112],a:[134,166],a2:[130,166]},{...stand,h:[160,70],h2:[160,70]},'','chair'],
+hipflex:[{p:[113,130],T:90,h:[148,122],h2:[148,122],a:[160,166],a2:[80,166]},{p:[124,132],T:92,h:[150,124],h2:[150,124],a:[160,166],a2:[84,166]}],
+calf:[{p:[126,101],T:74,h:[200,82],h2:[200,88],a:[152,166],a2:[95,166]},{p:[135,102],T:74,h:[200,82],h2:[200,88],a:[152,166],a2:[95,166]},'','wallR'],
+walk:[{p:[120,95],T:87,h:[104,88],h2:[142,84],a:[142,164],a2:[94,164]},{p:[120,95],T:87,h:[142,84],h2:[104,88],a:[94,164],a2:[142,164]}],
+bird:[quad,{...quad,a:[20,126],h2:[191,112]}],
+bug:[{...sup,h:[75,113],h2:[75,113],a:[163,122],a2:[163,122]},{...sup,h:[75,113],h2:[30,146],a:[198,148],a2:[163,122]},'belly'],
+wall:[{p:[104,94],T:90,h:[110,90],h2:[110,90],a:[130,166],a2:[126,166]},{p:[104,109],T:90,h:[118,104],h2:[118,104],a:[134,166],a2:[130,166]},'','wallL'],
+side:[{p:[108,93],T:90,h:[118,90],h2:[98,90],a:[118,166],a2:[98,166]},{p:[122,95],T:90,h:[132,92],h2:[112,92],a:[150,166],a2:[98,166]},'','band'],
+stepup:[{p:[122,94],T:84,h:[128,88],h2:[128,88],a:[155,144],a2:[118,166]},{p:[156,70],T:88,h:[160,66],h2:[160,66],a:[155,144],a2:[164,144]},'','box'],
+plank:[{p:[102,162],T:22,h:[172,166],h2:[172,166],a:[36,150],a2:[36,150],f:150,e:1},{p:[102,152],T:18,h:[172,166],h2:[172,166],a:[36,150],a2:[36,150],f:150},'belly'],
+bal:[{...stand,h:[172,95]},{...stand,h:[172,95],a:[126,136]},'','rail'],
+squat:[stand,{p:[110,115],T:62,h:[172,88],h2:[172,88],a:[134,166],a2:[130,166]}],
+split:[{p:[132,101],T:90,h:[136,96],h2:[128,96],a:[170,166],a2:[95,166]},{p:[132,117],T:90,h:[136,112],h2:[128,112],a:[170,166],a2:[95,166]}],
+hinge:[{...stand,h:[142,90],h2:[140,90]},{p:[112,97],T:36,h:[150,114],h2:[147,114],a:[134,166],a2:[130,166]},'hip'],
+press:[{p:[95,162],T:0,h:[152,166],h2:[152,166],e:-1,a:[20,165],a2:[20,165],f:180},{p:[95,162],T:38,c:9,h:[160,166],h2:[160,166],e:-1,a:[20,165],a2:[20,165],f:180}],
+nerve:[{...sup,a:[163,122],h:[116,138],h2:[116,138]},{...sup,a:[138,88],h:[116,138],h2:[116,138]}],
+hug:[sup,{...sup,a:[135,118],h:[104,132],h2:[104,132]}]};
+const LOW=new Set(['brace','tilt','slide','march','bridge','sidelift','cat','bird','bug','plank','press','nerve','hug']);
+const mix=(a,b,t)=>Array.isArray(a)?a.map((x,i)=>x+(b[i]-x)*t):a+(b-a)*t;
+const ik=(a,c,l,s)=>{const x=c[0]-a[0],y=c[1]-a[1],d=Math.min(Math.hypot(x,y),l*2-.1),g=Math.atan2(y,x),k=g+s*Math.acos(d/2/l);return[[a[0]+l*Math.cos(k),a[1]+l*Math.sin(k)],[a[0]+d*Math.cos(g),a[1]+d*Math.sin(g)]]};
+const props={chair:'<path d="M66 100V170M66 138H112V170" stroke-width="5"/>',wallR:'<path d="M208 0V170" stroke-width="6"/>',wallL:'<path d="M90 0V170" stroke-width="6"/>',box:'<path d="M140 152H186V170H140Z" stroke-width="4"/>',rail:'<path d="M160 100H184M180 100V170" stroke-width="5"/>'};
+const fig=(id,t)=>{const[A,B,glow,prop]=F[id],g=(k,z)=>mix(A[k]??z,B[k]??z,t),p=g('p'),T=g('T')*Math.PI/180,c=g('c',0),s=[p[0]+50*Math.cos(T),p[1]-50*Math.sin(T)],m=[(p[0]+s[0])/2+c*2*Math.sin(T)*-1,(p[1]+s[1])/2-c*2*Math.cos(T)*(Math.cos(T)<0?-1:1)*-1];
+const H=T+g('H',0)*Math.PI/180,hd=[s[0]+19*Math.cos(H),s[1]-19*Math.sin(H)],ft=g('f',LOW.has(id)&&p[1]>150&&id!='plank'&&id!='press'?20:0)*Math.PI/180;
+const J=(a,k)=>a+k.map(q=>'L'+q[0].toFixed(1)+' '+q[1].toFixed(1)).join(''),M=q=>'M'+q[0].toFixed(1)+' '+q[1].toFixed(1);
+const leg=(k,o)=>{const[n,e]=ik(p,g(k),38,-1),to=[e[0]+11*Math.cos(ft),e[1]-11*Math.sin(ft)];return`<g opacity="${o}"><path d="${J(M(p),[n,e,to])}" stroke="#f3c9a5" stroke-width="10"/><path d="${J(M(p),[n])}" stroke="#ff7a59" stroke-width="14"/><path d="${J(M(e),[to])}" stroke="#fff" stroke-width="10"/></g>`};
+const arm=(k,o)=>{const[n,e]=ik(s,g(k),24,g('e',1));return`<path d="${J(M(s),[n,e])}" stroke="#f3c9a5" stroke-width="8" opacity="${o}"/>`};
+const a1=g('a'),a2=g('a2'),gl=glow=='belly'?m:glow=='hip'?p:0;
+return`<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0 174H240" stroke="#ffffff66" stroke-width="5"/><g stroke="#8fc9c6">${props[prop]||''}</g>${arm('h2',.55)}${leg('a2',.6)}<path d="${M(p)}Q${m[0].toFixed(1)} ${m[1].toFixed(1)} ${s[0].toFixed(1)} ${s[1].toFixed(1)}" stroke="#ffd24a" stroke-width="19"/>${leg('a',1)}${prop=='band'?`<path d="M${a2[0]} 156L${a1[0]} 156" stroke="#ff7a59" stroke-width="4"/>`:''}<circle cx="${hd[0].toFixed(1)}" cy="${hd[1].toFixed(1)}" r="11" fill="#f3c9a5"/>${arm('h',1)}${gl?`<circle cx="${gl[0]}" cy="${gl[1]}" r="${6+t*9}" stroke="#fff" stroke-width="3" opacity="${.3+t*.6}"/>`:''}</g>`};
+const vb=id=>LOW.has(id)?'0 78 240 100':'0 -14 240 192',svg=id=>`<svg viewBox="${vb(id)}" aria-hidden="true">${fig(id,.85)}</svg>`;
+
+/* ---- exercises. hold = seconds; side = each side ---- */
+const E={
+brace:['Deep tummy brace',1,7,7,'Lie on your back, knees bent. Gently draw your lower tummy in, about a third of full effort.|Keep breathing and talking normally. Your back should not move.',{easy:1}],
+tilt:['Pelvic tilt',2,10,0,'Knees bent, feet flat. Slowly flatten your lower back toward the floor.|Return to your natural curve. Small and smooth.',{easy:1}],
+slide:['Heel slide',2,10,0,'Brace lightly. Slide one heel away until the leg is nearly straight.|Slide it back without letting your back arch.',{side:1,easy:1}],
+cat:['Cat and camel',1,10,0,'On hands and knees, gently round your back, then let it dip.|Stay in the comfortable middle of the range. No forcing at either end.',{easy:1}],
+bridge:['Bridge',2,10,5,'Brace, squeeze your buttocks and lift your hips until shoulders, hips and knees line up.|Stop before your lower back arches. Lower slowly.'],
+sidelift:['Side-lying leg lift',2,10,0,'Lie on your side, bottom knee bent if that is steadier. Lift the top leg a little.|Keep hips stacked and toes pointing forward.',{side:1}],
+sit:['Sit to stand',1,10,0,'From a firm chair, lean forward from the hips and stand up. Use your hands if you need to.|Sit back down slowly. Add a cushion to make it easier.'],
+march:['Lying march',2,10,0,'Brace. Lift one foot until the knee is over the hip, then lower it.|Swap legs. Your lower back stays still.',{side:1}],
+bird:['Bird dog',2,10,0,'On hands and knees, brace. Reach one leg back and the opposite arm forward.|Keep your back level. If it wobbles, move only the leg.',{side:1}],
+bug:['Dead bug',2,10,0,'On your back, hips and knees at 90 degrees, arms up. Lower one arm and straighten the opposite leg.|Only go as low as you can without your back arching.',{side:1}],
+wall:['Wall squat',2,10,0,'Back against the wall, feet forward. Slide down a short way.|Push through your heels to come up. Keep it shallow.'],
+side:['Side-step with band',2,10,0,'Light band around your ankles or above your knees. Take slow steps sideways.|Knees soft, toes forward, trunk still.',{side:1}],
+stepup:['Step-up',2,10,0,'Low step, rail within reach. Step up through the whole foot, then step down slowly.|Do not push off from the back leg.',{side:1}],
+bal:['Single-leg balance',3,1,20,'Stand by a counter with a hand close. Lift one foot and hold.|Keep your hips level.',{side:1}],
+plank:['Plank on knees',1,5,7,'On forearms and knees, brace and lift your hips into a straight line.|Stop if your lower back sags or aches.',{min:61}],
+squat:['Squat',3,10,0,'Feet shoulder width. Sit your hips back with your chest up.|Go only as deep as your back stays neutral.'],
+split:['Split squat',3,10,0,'Long stance, support nearby. Lower straight down, then push up through the front heel.|Trunk upright, no twisting.',{side:1}],
+hinge:['Hip hinge',3,10,0,'Soft knees. Push your hips back and tip forward with a flat back.|No weight until your physio adds it. This is how to pick things up.'],
+hipflex:['Hip flexor stretch',1,3,30,'Half-kneel on a cushion. Tuck your tailbone, then shift forward slightly.|Feel it at the front of the hip, not in your back.',{side:1,easy:1}],
+calf:['Calf stretch',1,3,30,'Hands on the wall, one leg back with the heel down.|Lean in until you feel a mild calf stretch.',{side:1,easy:1}],
+press:['Press-up on your front',1,10,0,'Lie on your front, hands at shoulder height. Straighten your elbows and let your back arch while your hips stay down.|Stop if leg pain appears or travels further down.',{opt:1}],
+nerve:['Nerve slide',1,10,0,'Hold behind one thigh. Straighten the knee until you first feel tension, then bend it again.|Glide in and out. Never hold the stretch.',{side:1,opt:1}],
+hug:['Single knee hug',1,5,3,'On your back, bring one knee gently toward your chest.|Stop if leg symptoms appear.',{side:1,opt:1}]};
+const S={1:['Settle in','Control, gentle strength and daily walking',['brace','tilt','slide','cat','bridge','sidelift','sit','hipflex','calf']],2:['Build strength','Usually around weeks 8 to 12',['march','bird','bug','bridge','wall','side','stepup','bal','plank','hipflex','calf']],3:['Return to full life','Usually after 3 months',['bug','bird','plank','squat','split','hinge','stepup','bal','hipflex','calf']]};
+const MOVE={2:['Pain stays at 4 out of 10 or less during and after sessions','Stage 1 sets feel controlled, with no back arching','Walking 30 minutes comfortably'],3:['Pain 0 to 2 out of 10 with daily activity','Stage 2 done with good control','At least 3 months since surgery']};
+const opts=Object.keys(E).filter(i=>E[i][5]?.opt);
+
+/* ---- data ---- */
+const guess=()=>{const d=new Date();d.setDate(d.getDate()-49);return iso(d)};
+let st={surg:guess(),sure:0,ok:0,stage:1,walk:15,ex:{},t:0},days={},day=now(),tab='today',db=null,uid='',cur='',tick=0,wait={};
+const K='discphysio1';
+try{const o=JSON.parse(localStorage.getItem(K)||'{}');if(o.st)Object.assign(st,o.st);days=o.days||{}}catch{}
+const ls=()=>{try{localStorage.setItem(K,JSON.stringify({st,days}))}catch{}};
+const push=(id,val)=>{if(!db)return;const w=wait[id]??={};w.v=JSON.parse(JSON.stringify(val));clearTimeout(w.h);w.h=setTimeout(async function go(){if(w.busy||!w.v)return;const x=w.v;w.v=null;w.busy=1;try{await db.doc('data/users/'+uid+'/'+id).set(x)}catch{}w.busy=0;if(w.v)go()},700)};
+const saveS=()=>{st.t=Date.now();ls();push('settings',st)},rec=()=>days[day]??={done:{},walk:0},saveD=()=>{const r=rec();r.t=Date.now();ls();push('d-'+day,r)};
+const cfg=i=>{const[n,s,r,h,txt,o={}]=E[i],u=st.ex[i]||{};return{id:i,n,sets:u.sets??s,reps:u.reps??r,hold:u.hold??h,txt,...o,on:u.on??!o.opt}};
+const since=(d=day)=>Math.round((D(d)-D(st.surg))/864e5),m3=()=>{const d=D(st.surg);d.setMonth(d.getMonth()+3);return iso(d)};
+const plan=()=>[...S[st.stage][2],...opts].map(cfg).filter(e=>e.on&&!(e.min>since()));
+const dose=e=>`${e.sets>1?e.sets+' sets of ':''}${e.hold&&e.reps==1?e.hold+' sec hold':e.reps+(e.hold?' × '+e.hold+' sec':' reps')}${e.side?', each side':''}`;
+const prevDay=()=>Object.keys(days).filter(k=>k<day&&days[k].chk).sort().pop();
+const verdict=()=>{const c=days[day]?.chk;if(!c)return'none';if(c.flag=='er')return'er';if(c.flag=='call')return'call';if(Math.max(c.back,c.leg)>=7)return'rest';const p=prevDay();if(Math.max(c.back,c.leg)>4||(p&&c.leg-days[p].chk.leg>=2))return'easy';return'go'};
+const list=()=>verdict()=='easy'?S[1][2].map(cfg).filter(e=>e.on&&e.easy):plan();
+const pct=()=>{const l=list(),r=days[day]||{done:{}},t=l.reduce((a,e)=>a+e.sets,0)+1;return Math.round(100*(l.reduce((a,e)=>a+Math.min(e.sets,r.done[e.id]||0),0)+Math.min(1,(r.walk||0)/st.walk))/t)};
+
+/* ---- views ---- */
+const stepper=(k,v,u='')=>`<span class="step"><button data-a="dec" data-k="${k}" aria-label="Less">−</button><output>${v}${u}</output><button data-a="inc" data-k="${k}" aria-label="More">+</button></span>`;
+let form={back:0,leg:0,flag:''};
+const checkin=()=>`<section class="box"><h2>Check in first</h2>
+${[['back','Back pain now'],['leg','Leg pain now']].map(([k,l])=>`<div><label for="r-${k}" class="row sp"><b>${l}</b><b id="o-${k}">${form[k]} / 10</b></label><input type="range" id="r-${k}" min="0" max="10" value="${form[k]}"></div>`).join('')}
+<h3>Any of these, new or getting worse?</h3>
+<label class="c"><input type="checkbox" id="f-er" ${form.er?'checked':''}><span>Numbness between the legs, genitals or buttocks, or any change in bladder, bowel or sexual function</span></label>
+<label class="c"><input type="checkbox" id="f-cl" ${form.cl?'checked':''}><span>Chest pain, breathlessness, or one calf swollen, hot or painful</span></label>
+<label class="c"><input type="checkbox" id="f-w" ${form.w?'checked':''}><span>Leg or foot weakness, or spreading numbness</span></label>
+<label class="c"><input type="checkbox" id="f-i" ${form.i?'checked':''}><span>Fever, or a wound that is red, hot, swollen or leaking</span></label>
+<button class="go" data-a="check">None missed, save check-in</button></section>`;
+const msg={er:['Stop. Get emergency care now','Call 911 or go to the nearest emergency department. These can be signs of pressed spinal nerves or a blood clot, and hours matter. Say you have had recent disc surgery.'],call:['No exercises today','Call your surgeon’s office today. If you can’t reach them, or weakness is severe, spreading or in both legs, go to emergency.'],rest:['Rest from exercises today','Pain of 7 or more is too high to train through. Change position often, take short easy walks if you can, and call your physio or surgeon today.'],easy:['Easy day','Pain is above 4, or your leg pain has jumped. Today is only the gentle moves and a short walk. If tomorrow is the same, call your physio before doing more.'],go:['Good to go','Keep pain at 4 out of 10 or less. Back ache should settle within 15 minutes of finishing.']};
+const vToday=()=>{const v=verdict(),r=days[day]||{done:{}},stop=['er','call','rest'].includes(v),l=list();
+return`${day!=now()?`<div class="box row sp"><b>Showing ${nice(day)}</b><button data-a="back">Back to today</button></div>`:''}
+${st.sure?'':`<section class="box"><h2>When was the surgery?</h2><p class="sm">This is a placeholder. Put in the exact date so the timing is right.</p><input type="date" id="surg0" value="${st.surg}" max="${now()}" aria-label="Surgery date"><button class="go" data-a="sure">Save date</button></section>`}
+${st.ok?'':`<section class="box"><h3>Show this plan to your physio first</h3><p class="sm">It is a general programme, not a prescription. Your physio can switch exercises off and change every number in Plan.</p><button data-a="tab" data-k="plan">Open plan</button></section>`}
+${v=='none'?checkin():`<section class="box ${stop?'red':''}" role="status"><h2>${msg[v][0]}</h2><p>${msg[v][1]}</p><div class="row sp"><span class="sm">Back ${r.chk.back}, leg ${r.chk.leg}</span><button data-a="redo">Change check-in</button></div></section>`}
+${stop?'':`<section class="st" style="padding:0"><div class="row sp"><h2>${v=='easy'?'Gentle session':'Stage '+st.stage+' session'}</h2><span class="soft">${l.length} exercises</span></div>
+${v=='none'?'<p class="soft sm">Check in above to start.</p>':''}${l.map(e=>{const n=r.done[e.id]||0;return`<button class="ex ${n>=e.sets?'ok':''}" data-a="open" data-k="${e.id}" ${v=='none'?'disabled':''}>${svg(e.id)}<span><b>${e.n}</b><span class="soft sm">${dose(e)}</span></span><span class="n" aria-label="${n} of ${e.sets} sets done">${n>=e.sets?'Done':n+'/'+e.sets}</span></button>`}).join('')}
+<div class="box"><h3>Walking</h3><p class="sm soft">Goal ${st.walk} minutes. Split it into short walks if that feels better.</p><div class="row sp">${stepper('walkd',r.walk||0,' min')}<span class="n">${(r.walk||0)>=st.walk?'Goal met':''}</span></div></div>
+<div class="box"><h3>After your session</h3><p class="sm">Did any extra ache settle within 15 minutes?</p><div class="row"><button class="${r.after=='yes'?'go':''}" data-a="after" data-k="yes">Yes, or none</button><button class="${r.after=='no'?'go':''}" data-a="after" data-k="no">No</button></div>${r.after=='no'?'<p><b>Do less next time.</b> Stick to one set of each and tell your physio at your next visit, or sooner if it keeps happening.</p>':''}
+<label for="note" class="sm">Note for your physio</label><textarea id="note" rows="2">${esc(r.note)}</textarea></div></section>`}`};
+const vPlan=()=>`<section class="box"><h2>For your physio</h2><p>Review the exercises together, then tick this.</p><label class="c"><input type="checkbox" id="okp" ${st.ok?'checked':''}><b>My physio has reviewed this plan</b></label><div class="row sp"><label for="surg">Surgery date</label><input type="date" id="surg" value="${st.surg}" max="${now()}" style="width:180px"></div><div class="row sp"><span>Daily walking goal</span>${stepper('walkg',st.walk,' min')}</div></section>
+<h2>Stages</h2>${[1,2,3].map(n=>`<div class="stage ${n==st.stage?'on':''}"><div class="row sp"><h3>${S[n][0]}</h3>${n==st.stage?'<b>You are here</b>':''}</div><p class="soft">${S[n][1]}</p>${n==st.stage+1?`<p><b>Move up when</b></p><ul>${MOVE[n].map(x=>`<li>${x}</li>`).join('')}</ul>${n==3&&now()<m3()?`<p class="sm">Three months is ${nice(m3())}.</p>`:''}<label class="c"><input type="checkbox" id="mv"><span>My physio agrees I’m ready</span></label><button class="go" data-a="stage" data-k="${n}" id="mvb" disabled>Move to this stage</button>`:n==st.stage-1?`<button data-a="stage" data-k="${n}">Go back to this stage</button>`:''}</div>`).join('')}
+<h2>Exercises in this stage</h2><div>${S[st.stage][2].map(edit).join('')}</div>
+<h2>Only if your physio adds them</h2><p class="soft">Off by default, because the right direction of movement depends on your own examination.</p><div>${opts.map(edit).join('')}</div>`;
+const edit=i=>{const e=cfg(i);return`<div class="er"><label class="c" style="padding:0"><input type="checkbox" id="on-${i}" data-on="${i}" ${e.on?'checked':''}><span><b>${e.n}</b>${e.min>since(now())?' <span class="sm soft">appears 2 months after surgery</span>':''}</span></label>${e.on?`<div class="row">${[['sets','sets'],['reps','reps'],...(E[i][3]?[['hold','sec']]:[])].map(([k,u])=>stepper(i+'.'+k,e[k],' '+u)).join('')}</div>`:''}</div>`};
+const past=()=>Object.keys(days).filter(k=>days[k].chk||days[k].walk||Object.keys(days[k].done||{}).length).sort();
+const nsets=r=>Object.values(r.done||{}).reduce((a,b)=>a+b,0);
+const vProg=()=>{const p=past(),w=new Date();w.setDate(w.getDate()-6);const wk=p.filter(k=>k>=iso(w));
+return p.length?`<div class="stats">${[[wk.filter(k=>nsets(days[k])).length,'sessions, last 7 days'],[wk.reduce((a,k)=>a+(days[k].walk||0),0),'minutes walked'],[wk.reduce((a,k)=>a+nsets(days[k]),0),'sets done']].map(([a,b])=>`<div><div class="big">${a}</div><span class="sm soft">${b}</span></div>`).join('')}</div>
+<h2>Pain at check-in</h2><svg id="ch" role="img" aria-label="Back and leg pain over the last 30 days"></svg>
+<button class="go" data-a="copy">Copy summary for physio</button><p id="cp" role="status" class="sm"></p>
+<h2>Past days</h2><div class="hist">${p.reverse().slice(0,60).map(k=>`<button data-a="day" data-k="${k}"><b>${nice(k)}</b><br><span class="sm soft">${days[k].chk?`Back ${days[k].chk.back}, leg ${days[k].chk.leg}. `:''}${nsets(days[k])} ${nsets(days[k])==1?'set':'sets'}, ${days[k].walk||0} min walk</span></button>`).join('')}</div>`:`<section class="box"><h2>Your pain and activity will build up here</h2><p>After the first check-in you’ll see pain over time, sessions, walking, and a summary to copy for your physio.</p><button class="go" data-a="tab" data-k="today">Go to today</button></section>`};
+const vSafe=()=>`<section class="box red"><h2>Call 911 or go to emergency</h2><ul>${['Numbness or pins and needles between the inner thighs, genitals or around the back passage','Toilet paper feels different when you wipe','Trouble starting, stopping or feeling pee, or not knowing if your bladder is full','Leaking pee or stool','New trouble with erections, or loss of genital feeling','Severe or worsening weakness, especially in both legs','Chest pain or sudden breathlessness'].map(x=>`<li>${x}</li>`).join('')}</ul></section>
+<section class="box"><h2>Call your surgeon today</h2><ul><li>New leg or foot weakness, or leg pain that is getting worse</li><li>Fever, or a red, hot, swollen or leaking wound</li><li>Pain worse than it was before surgery</li><li>One calf that is swollen, warm or painful. If you can’t be seen today, go to emergency</li></ul></section>
+<h2>Everyday limits</h2><p class="soft">Your surgeon’s instructions come first.</p>
+<ul><li><b>Lifting:</b> nothing over 20 lb (9 kg) until 3 months, which is ${nice(m3())}.</li><li><b>Bending:</b> don’t combine bending, lifting and twisting. Hinge at the hips or kneel.</li><li><b>Sitting:</b> get up at least every 30 to 45 minutes.</li><li><b>Driving:</b> not while taking opioid pain medicine, or with leg weakness or numbness.</li><li><b>Running and sport:</b> ask your surgeon for a date. Published advice ranges from 6 weeks to 6 months.</li></ul>
+<h2>Where this comes from</h2><ul class="sm"><li><a href="https://wexnermedical.osu.edu/-/media/files/wexnermedical/patient-care/healthcare-services/neurological-institute/ohio-state-spine-care/lumbar-laminectomy-april-2022-brandedpdf.pdf">Ohio State, lumbar laminectomy rehab guideline</a>: stages, most doses, lifting and sitting limits</li><li><a href="https://nhsggc.scot/wp-content/uploads/2025/02/Post-Spinal-Surgery-Physiotherapy-A4-Print-Version.pdf">NHS Greater Glasgow and Clyde, post-op discectomy booklet</a>: exercises, 15-minute rule</li><li><a href="https://www.orthoindy.com/wp-content/uploads/Lumbar-Discectomy-Physical-Therapy-Prescription-1.pdf">OrthoIndy, lumbar discectomy therapy protocol</a>: strength and balance work, when to stop</li><li><a href="https://guysandstthomas.nhs.uk/health-information/recovering-lumbar-spine-decompression-or-discectomy/advice-help-your-recovery">Guy’s and St Thomas’, recovery advice</a>: 4 out of 10 pain limit</li><li><a href="https://www.cuh.nhs.uk/patient-information/exercise-programme-following-surgery-of-the-lumbar-spine/">Cambridge University Hospitals, exercise programme</a>: bridge technique</li><li><a href="https://www.kch.nhs.uk/wp-content/uploads/2024/09/4139-Cauda-equina-syndrome-patient-Info-2024-v6_FINAL.pdf">King’s College Hospital, cauda equina leaflet</a>: emergency signs</li><li><a href="https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/">NHS, deep vein thrombosis</a>: blood clot signs</li><li><a href="https://www.cochrane.org/evidence/CD003007">Cochrane review, rehab after disc surgery</a>: evidence for exercise from 4 to 6 weeks</li></ul>
+<p class="sm soft">The starting walk goal, the balance time, the split into three stages, the rest day at 7 out of 10 and the easy day when leg pain jumps by 2 are cautious choices made for this app, not published rules.</p>
+<h2>Your data</h2><p class="sm" id="syn">${syn()}</p><div id="er"><button data-a="erase">Erase all my entries</button></div>`;
+const syn=()=>db?'Saved privately to your account, and in this browser.':'Saved only in this browser. Clearing browser data removes it, so copy a summary for your physio now and then.';
+
+const hero=()=>{const n=since(now()),w=Math.floor(n/7),v=verdict();$('ht').textContent=n>=0?`${w} weeks since surgery`:'Your recovery plan';$('hs').textContent=`Stage ${st.stage}, ${S[st.stage][0].toLowerCase()}. ${['er','call','rest'].includes(v)?'No exercises today.':pct()+'% of '+(day==now()?'today':'this day')+' done.'}`;$('hb').style.width=(['er','call','rest'].includes(v)?0:pct())+'%';$('hero').hidden=tab!='today'};
+const draw=()=>{hero();$('nv').innerHTML=[['today','Today'],['plan','Plan'],['prog','Progress'],['safe','Safety']].map(([k,l])=>`<button data-a="tab" data-k="${k}" ${k==tab?'aria-current="page"':''}>${l}</button>`).join('');$('v').innerHTML=`<div class="st">${{today:vToday,plan:vPlan,prog:vProg,safe:vSafe}[tab]()}</div>`;chart()};
+const chart=()=>{const s=$('ch');if(!s)return;const W=s.clientWidth,H=210,k=past().filter(d=>days[d].chk).slice(-30);if(!k.length||!W)return;const a=D(k[0]),z=Math.max(1,(D(k.at(-1))-a)/864e5),x=d=>28+(W-86)*(k.length>1?(D(d)-a)/864e5/z:0),y=n=>12+(H-44)*(1-n/10);
+const L=(f,c,dy)=>`<path d="${k.map((d,i)=>(i?'L':'M')+x(d)+' '+y(days[d].chk[f])).join('')}" fill="none" stroke="${c}" stroke-width="3"/>${k.map(d=>`<circle cx="${x(d)}" cy="${y(days[d].chk[f])}" r="4" fill="${c}"/>`).join('')}<text x="${x(k.at(-1))+10}" y="${y(days[k.at(-1)].chk[f])+dy}" fill="${c}" font-weight="800">${f=='leg'?'Leg':'Back'}</text>`;
+const l=days[k.at(-1)].chk,up=l.back>=l.leg?1:-1,near=Math.abs(l.back-l.leg)<2?9:0;
+s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=`<g font-size="14" fill="var(--soft)">${[0,4,10].map(n=>`<path d="M28 ${y(n)}H${W-50}" stroke="var(--line)" ${n==4?'stroke-dasharray="5 5"':''}/><text x="0" y="${y(n)+5}">${n}</text>`).join('')}<text x="28" y="${H-4}">${nice(k[0])}</text>${k.length>1&&W>330?`<text x="${W-50}" y="${H-4}" text-anchor="end">${nice(k.at(-1))}</text>`:''}${L('back','var(--act)',5-up*near)}${L('leg','var(--hot)',5+up*near)}</g>`};
+
+/* ---- exercise sheet, timer ---- */
+let ac=null;const beep=f=>{try{ac??=new(window.AudioContext||webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.12;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.18)}catch{}try{navigator.vibrate?.(120)}catch{}};
+const stopT=()=>{clearInterval(tick);tick=0};
+const run=(steps,end)=>{stopT();let i=0,t=Date.now()+steps[0][1]*1000;const f=()=>{let left=Math.ceil((t-Date.now())/1000);if(left<=0){i++;if(i>=steps.length){stopT();beep(880);end();return}beep(steps[i][2]?660:440);t=Date.now()+steps[i][1]*1000;left=steps[i][1]}const m=$('tm');if(m)m.textContent=steps[i][0]+' '+left};beep(660);f();tick=setInterval(f,200)};
+const sheet=(note='')=>{stopT();const e=cfg(cur),n=rec().done[cur]||0;$('d').innerHTML=`<svg id="df" viewBox="${vb(cur)}" aria-hidden="true"></svg><div class="st"><div class="row sp"><h2 id="dt">${e.n}</h2><b>${Math.min(n,e.sets)} of ${e.sets} ${e.sets>1?'sets':'set'}</b></div><p><b>${dose(e)}</b></p>${e.txt.split('|').map(x=>`<p>${x}</p>`).join('')}<p id="tm" role="timer">${note}</p>
+<div class="row">${e.hold?`<button data-a="hold" class="${n<e.sets?'go':''}">Start hold timer</button>`:''}<button class="${e.hold||n>=e.sets?'':'go'}" data-a="set">Set done</button><button data-a="unset" ${n?'':'disabled'}>Undo set</button></div>
+<p class="sm soft">Stop if pain passes 4 out of 10, or travels further down your leg.</p><div class="row sp"><button data-a="close">Close</button><button data-a="next">Next exercise</button></div></div>`};
+const addSet=()=>{const r=rec(),e=cfg(cur),n=(r.done[cur]||0)+1;r.done[cur]=n;saveD();sheet(n>=e.sets?'All sets done':'');hero();if(n<e.sets)run([['Rest',45]],()=>{const m=$('tm');if(m)m.textContent='Ready for the next set'})};
+const summary=()=>{const p=past().slice(-14);return`Physio summary, ${nice(now())}\nSurgery ${st.surg}${st.sure?'':' (approximate)'}, ${Math.floor(since(now())/7)} weeks ago. Stage ${st.stage}: ${S[st.stage][0]}.\n\n`+p.map(k=>{const r=days[k];return`${nice(k)}: ${r.chk?`back ${r.chk.back}/10, leg ${r.chk.leg}/10`:'no check-in'}${r.chk?.flag?', WARNING SIGN REPORTED':''}; walk ${r.walk||0} min; ${Object.entries(r.done||{}).filter(x=>x[1]&&E[x[0]]).map(([i,n])=>E[i][0]+' x'+n).join(', ')||'no exercises'}${r.after=='no'?'; ache lasted over 15 min':''}${r.note?'; note: '+r.note:''}`}).join('\n')};
+
+const A={
+tab(k){tab=k;day=now();draw();scrollTo(0,0)},back(){day=now();draw()},day(k){day=k;tab='today';draw();scrollTo(0,0)},
+sure(){const x=$('surg0').value;if(!x)return;st.surg=x;st.sure=1;saveS();draw()},
+check(){const er=$('f-er').checked||$('f-cl').checked,cl=$('f-w').checked||$('f-i').checked;rec().chk={back:+$('r-back').value,leg:+$('r-leg').value,flag:er?'er':cl?'call':''};saveD();draw();scrollTo(0,0)},
+redo(){const c=rec().chk;form={back:c.back,leg:c.leg};delete rec().chk;saveD();draw()},
+open(k){cur=k;sheet();$('d').showModal()},close(){$('d').close()},set:addSet,
+unset(){const r=rec();r.done[cur]=Math.max(0,(r.done[cur]||0)-1);saveD();sheet();hero()},
+hold(){const e=cfg(cur),s=[['Get ready',4]];for(const w of e.side?['Side 1, hold','Side 2, hold']:['Hold'])for(let i=0;i<e.reps;i++)s.push([w,e.hold,1],['Relax',4]);s.pop();run(s,addSet)},
+next(){const l=list(),i=l.findIndex(e=>e.id==cur);const n=l.slice(i+1).concat(l.slice(0,i)).find(e=>(rec().done[e.id]||0)<e.sets);if(n){cur=n.id;sheet();$('d').scrollTop=0}else $('d').close()},
+after(k){rec().after=k;saveD();draw()},
+stage(k){st.stage=+k;saveS();draw();scrollTo(0,0)},
+inc(k){bump(k,1)},dec(k){bump(k,-1)},
+async copy(){try{await navigator.clipboard.writeText(summary());$('cp').textContent='Copied. Paste it into a message or email.'}catch{$('cp').innerHTML=`<textarea id="cpt" rows="8" aria-label="Summary to copy">${esc(summary())}</textarea>`}},
+erase(){$('er').innerHTML='<p><b>Erase every check-in, session and plan change? This can’t be undone.</b></p><div class="row"><button data-a="wipe">Yes, erase</button><button data-a="tab" data-k="safe">Keep them</button></div>'},
+async wipe(){const ids=Object.keys(days);for(const w of Object.values(wait)){clearTimeout(w.h);w.v=null}days={};st={surg:guess(),sure:0,ok:0,stage:1,walk:15,ex:{},t:0};ls();if(db){for(const i of ['settings',...ids.map(x=>'d-'+x)])try{await db.doc('data/users/'+uid+'/'+i).delete()}catch{}}A.tab('today')}};
+const bump=(k,s)=>{if(k=='walkd'){const r=rec();r.walk=Math.max(0,(r.walk||0)+5*s);saveD()}else if(k=='walkg'){st.walk=Math.min(120,Math.max(5,st.walk+5*s));saveS()}else{const[i,f]=k.split('.'),e=cfg(i),u=st.ex[i]??={};u[f]=Math.min({sets:6,reps:30,hold:90}[f],Math.max(1,e[f]+s*(f=='hold'&&e[f]+s*5>=10?5:1)));saveS()}draw()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled){const{a,k}=b.dataset;A[a](k);if((a=='inc'||a=='dec'))document.querySelector(`[data-a="${a}"][data-k="${k}"]`)?.focus({preventScroll:true})}});
+document.addEventListener('input',e=>{const t=e.target,i=t.id;if(i=='r-back'||i=='r-leg'){const k=i.slice(2);form[k]=+t.value;$('o-'+k).textContent=t.value+' / 10'}else if(i.startsWith('f-'))form[i.slice(2)]=t.checked;else if(i=='note'){rec().note=t.value;saveD()}else if(i=='mv')$('mvb').disabled=!t.checked});
+document.addEventListener('change',e=>{const t=e.target;if(t.id=='okp'){st.ok=t.checked?1:0;saveS()}else if(t.id=='surg'&&t.value){st.surg=t.value;st.sure=1;saveS();draw()}else if(t.dataset.on){(st.ex[t.dataset.on]??={}).on=t.checked;saveS();draw();$('on-'+t.dataset.on)?.focus({preventScroll:true})}});
+$('d').addEventListener('close',()=>{stopT();draw()});
+const ro=new ResizeObserver(chart);ro.observe($('v'));
+let opened=now();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&opened!=now()){if(day==opened){day=now();form={back:0,leg:0};if(!$('d').open)draw()}opened=now()}});
+
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const HERO='bridge',frame=ms=>{const u=(ms/1000)%5,e=x=>x*x*(3-2*x),t=calm?.85:u<.6?0:u<2?e((u-.6)/1.4):u<3.2?1:u<4.6?1-e((u-3.2)/1.4):0;if($('d').open){const f=$('df');if(f)f.innerHTML=fig(cur,cur=='walk'?t:t)}else if(tab=='today'&&scrollY<420)$('hf').innerHTML=fig(HERO,t);if(!calm)requestAnimationFrame(frame);else setTimeout(()=>frame(0),400)};
+if(window.claude?.hot?.data?.tab)tab=window.claude.hot.data.tab;try{window.claude?.hot?.snapshot(()=>({tab}))}catch{}
+draw();requestAnimationFrame(frame);
+
+(async()=>{try{const u=await window.claude?.use?.('user'),d=await window.claude?.use?.('db');if(!u||!d)return;uid=await u.id();if(!uid)return;const q=await d.collection('data/users/'+uid).get();db=d;const seen={};
+for(const s of q.docs){const x=JSON.parse(JSON.stringify(s.data())),id=s.id;seen[id]=x.t||0;if(id=='settings'){if((x.t||0)>st.t)st={...st,...x}}else if(id.startsWith('d-')&&(x.t||0)>(days[id.slice(2)]?.t||0))days[id.slice(2)]={...x,done:x.done||{}}}
+ls();if(st.t>(seen.settings||0))push('settings',st);for(const k in days)if((days[k].t||0)>(seen['d-'+k]||0))push('d-'+k,days[k]);
+if(!$('d').open&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName))draw()}catch{}})();
+}
+</script></body></html>
